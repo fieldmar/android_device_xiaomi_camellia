@@ -241,22 +241,30 @@ and a crDroid build is where the files in this fork's builds were taken from.
 
 The dm700-devs `lineage-23.2` branch kept the gold pins for one chip revision
 only, and cristidclxvi's tree then moved all of them to the stock V14.0.6.0
-firmware. This fork pins the full 2023 set again. The firmware itself is
-MediaTek's and Xiaomi's.
+firmware. This fork pinned the full 2023 set again in November 2026, and
+cristidclxvi's tree took the eight firmware files from here in its 20261207
+release. Both trees keep camellia's own `wifi.cfg`, which is driver
+configuration and not part of the set. The firmware itself is MediaTek's and
+Xiaomi's.
 
 ### This fork
 
 [fieldmar/android_device_xiaomi_camellia](https://github.com/fieldmar/android_device_xiaomi_camellia)
-adds a small number of commits on top of cristidclxvi's branch:
+is cristidclxvi's branch with a small number of commits on top.
 
-- ViLTE turned off so the modem registers IMS, which makes VoLTE work on
-  carriers where it did not
-- the gold connectivity firmware restored as above, which fixes Bluetooth
-  earbuds that dropped audio after a pause and lost the microphone on repeat
-  calls
-- the hotspot can share a Wi-Fi connection (STA + AP concurrency), so
-  turning it on no longer turns Wi-Fi off
-- stock `atcid`, `ipsec_mon` and the modem's `mdota` and `cacerts` files
+Four changes started in this fork and are now in cristidclxvi's tree, so they
+no longer count as differences: ViLTE turned off so the modem registers IMS,
+the gold connectivity firmware, the hotspot sharing a Wi-Fi connection, and the
+Codec2 patch for long video sessions.
+
+What this fork still does differently:
+
+- ships stock `atcid`, `ipsec_mon` and the modem's `mdota` and `cacerts` files
+- keeps zram at 50% of RAM with no writeback file. cristidclxvi's tree uses
+  100% with a 3 GB writeback file on `/data`; the three commits that set that
+  up are reverted here, because the test phone shows no foreground kills at
+  50% and the writeback costs flash writes
+- builds are signed with this fork's own release keys
 
 The commits are listed in
 [this comparison against cristidclxvi's branch](https://github.com/cristidclxvi/android_device_xiaomi_camellia/compare/lineage-23.2...fieldmar:android_device_xiaomi_camellia:camellian-23.2).
@@ -268,9 +276,10 @@ git fetch upstream
 git log upstream/lineage-23.2..origin/camellian-23.2
 ```
 
-### Contributions
+### Contributions to cristidclxvi's tree
 
-These came from other people's forks and pull requests. Each was reviewed before
+This list is carried over from cristidclxvi's README and describes his tree.
+These came from other people's forks and pull requests. He reviewed each before
 it went in, some with changes the commit messages describe, and the commits keep
 their authors.
 
@@ -279,9 +288,10 @@ their authors.
   Codec2 patch that stops long video sessions from killing the decoder; the
   Wi-Fi repeater hotspot.
 - [Clément Songis](https://github.com/clement-songis): LineageOS charging control
-  and the fast charge toggle, charging power reporting, zram writeback and the
-  lmkd tuning that goes with it, the A2DP reconnect patch, and NFC verification
-  on `camellian`.
+  and the fast charge toggle, charging power reporting, the A2DP reconnect
+  patch, and NFC verification on `camellian`. His zram writeback and the lmkd
+  tuning that goes with it are in cristidclxvi's tree but reverted in this fork
+  (see [This fork](#this-fork)).
 - [Sushrut1101](https://github.com/Sushrut1101) for dm700-devs, and crDroid, chose
   and shipped that `gold` firmware set for camellia first.
 - [kasowskipawel-hub](https://github.com/kasowskipawel-hub) reviewed both of
