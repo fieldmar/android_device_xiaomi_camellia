@@ -460,14 +460,21 @@
          existing backlight curve, so the curve shape is preserved. Must stay
          len(config_autoBrightnessLevels) + 1 entries. -->
     <array name="config_autoBrightnessDisplayValuesNits">
-        <item>4.1</item>
-        <item>7.3</item>
-        <item>13.2</item>
-        <item>19.5</item>
-        <item>25.4</item>
-        <item>27.3</item>
+        <!-- The first eight entries (0 to 15 lux) are raised in this fork. The
+             derived curve gave 4.1 nits at 0 lux, which is too dark to read:
+             the front sensor reads 0 lux whenever the phone faces away from
+             the only light in a dim room. Measured on an M2103K19G on
+             2026-12-07, the brightness chosen by hand in that situation was
+             0.094, about 38 nits. 0 lux now gives 38 nits and the curve ramps
+             to the unchanged 64.8 nits at 20 lux. -->
         <item>38.0</item>
-        <item>48.3</item>
+        <item>40.0</item>
+        <item>42.0</item>
+        <item>45.0</item>
+        <item>48.0</item>
+        <item>51.0</item>
+        <item>54.0</item>
+        <item>59.0</item>
         <item>64.8</item>
         <item>67.3</item>
         <item>67.3</item>
